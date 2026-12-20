@@ -97,3 +97,10 @@ scratch/
 *.swo
 *.sublime-project
 *.sublime-workspace
+
+# MERN assessment and private runtime data
+data/storage/
+data/logs/
+server/.env*
+!server/.env.example
+server/coverage/
