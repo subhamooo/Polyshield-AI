@@ -1,0 +1,400 @@
+{
+  "scan_id": "92d328a5-386d-40ea-ac4a-54d78fc25bc7",
+  "sample_sha256": "5b18117607e22ac6f78cba5b2431fc3ce01da6542f16bc39c912db133db21348",
+  "explanation_version": "explanation_v1.0",
+  "static_explanation": {
+    "model_version": "static_baseline_v2.0",
+    "explainer_type": "SHAP_TreeExplainer",
+    "base_value": 0.4867,
+    "model_output": 0.4867,
+    "sum_of_attributions": 0.0,
+    "attributions": [
+      {
+        "feature": "file_size",
+        "value": 2048.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 1
+      },
+      {
+        "feature": "number_of_sections",
+        "value": 1.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 2
+      },
+      {
+        "feature": "dll_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 3
+      },
+      {
+        "feature": "api_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 4
+      },
+      {
+        "feature": "max_section_entropy",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 5
+      },
+      {
+        "feature": "min_section_entropy",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 6
+      },
+      {
+        "feature": "mean_section_entropy",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 7
+      },
+      {
+        "feature": "high_entropy_section_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 8
+      },
+      {
+        "feature": "executable_section_count",
+        "value": 1.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 9
+      },
+      {
+        "feature": "writable_section_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 10
+      },
+      {
+        "feature": "rwx_section_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 11
+      },
+      {
+        "feature": "unusual_section_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 12
+      },
+      {
+        "feature": "resource_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 13
+      },
+      {
+        "feature": "suspicious_api_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 14
+      },
+      {
+        "feature": "static_indicator_count",
+        "value": 1.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 15
+      },
+      {
+        "feature": "is_dll",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 16
+      },
+      {
+        "feature": "is_driver",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 17
+      }
+    ],
+    "top_k_attributions": [
+      {
+        "feature": "file_size",
+        "value": 2048.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 1
+      },
+      {
+        "feature": "number_of_sections",
+        "value": 1.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 2
+      },
+      {
+        "feature": "dll_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 3
+      },
+      {
+        "feature": "api_count",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 4
+      },
+      {
+        "feature": "max_section_entropy",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "NEUTRAL",
+        "rank": 5
+      }
+    ]
+  },
+  "dynamic_explanation": {
+    "model_version": "dynamic_lstm_v1.0",
+    "explainer_type": "Captum_LayerIntegratedGradients",
+    "sequence_length": 6,
+    "unknown_event_rate": 0.0,
+    "model_output": 0.4921,
+    "attributions": [
+      {
+        "event_index": 0,
+        "relative_time_ms": 1,
+        "event_type": "PROCESS_CREATE",
+        "event_category": "process",
+        "contribution": -0.0006,
+        "direction": "NEGATIVE",
+        "rank": 5
+      },
+      {
+        "event_index": 1,
+        "relative_time_ms": 1,
+        "event_type": "PROCESS_CREATE",
+        "event_category": "process",
+        "contribution": -0.0009,
+        "direction": "NEGATIVE",
+        "rank": 4
+      },
+      {
+        "event_index": 2,
+        "relative_time_ms": 1,
+        "event_type": "NETWORK_BLOCKED",
+        "event_category": "network",
+        "contribution": -0.0006,
+        "direction": "NEGATIVE",
+        "rank": 6
+      },
+      {
+        "event_index": 3,
+        "relative_time_ms": 1,
+        "event_type": "FILESYSTEM_WRITE",
+        "event_category": "filesystem",
+        "contribution": 0.0025,
+        "direction": "POSITIVE",
+        "rank": 3
+      },
+      {
+        "event_index": 4,
+        "relative_time_ms": 1,
+        "event_type": "REGISTRY_SET_VALUE",
+        "event_category": "registry",
+        "contribution": -0.0046,
+        "direction": "NEGATIVE",
+        "rank": 2
+      },
+      {
+        "event_index": 5,
+        "relative_time_ms": 1,
+        "event_type": "API_PROCESS",
+        "event_category": "api",
+        "contribution": -0.0054,
+        "direction": "NEGATIVE",
+        "rank": 1
+      }
+    ],
+    "top_k_attributions": [
+      {
+        "event_index": 5,
+        "relative_time_ms": 1,
+        "event_type": "API_PROCESS",
+        "event_category": "api",
+        "contribution": -0.0054,
+        "direction": "NEGATIVE",
+        "rank": 1
+      },
+      {
+        "event_index": 4,
+        "relative_time_ms": 1,
+        "event_type": "REGISTRY_SET_VALUE",
+        "event_category": "registry",
+        "contribution": -0.0046,
+        "direction": "NEGATIVE",
+        "rank": 2
+      },
+      {
+        "event_index": 3,
+        "relative_time_ms": 1,
+        "event_type": "FILESYSTEM_WRITE",
+        "event_category": "filesystem",
+        "contribution": 0.0025,
+        "direction": "POSITIVE",
+        "rank": 3
+      },
+      {
+        "event_index": 1,
+        "relative_time_ms": 1,
+        "event_type": "PROCESS_CREATE",
+        "event_category": "process",
+        "contribution": -0.0009,
+        "direction": "NEGATIVE",
+        "rank": 4
+      },
+      {
+        "event_index": 0,
+        "relative_time_ms": 1,
+        "event_type": "PROCESS_CREATE",
+        "event_category": "process",
+        "contribution": -0.0006,
+        "direction": "NEGATIVE",
+        "rank": 5
+      }
+    ],
+    "temporal_timeline": [
+      {
+        "event_index": 0,
+        "relative_time_ms": 1,
+        "event_type": "PROCESS_CREATE",
+        "event_category": "process",
+        "contribution": -0.0006,
+        "direction": "NEGATIVE",
+        "rank": 5
+      },
+      {
+        "event_index": 1,
+        "relative_time_ms": 1,
+        "event_type": "PROCESS_CREATE",
+        "event_category": "process",
+        "contribution": -0.0009,
+        "direction": "NEGATIVE",
+        "rank": 4
+      },
+      {
+        "event_index": 2,
+        "relative_time_ms": 1,
+        "event_type": "NETWORK_BLOCKED",
+        "event_category": "network",
+        "contribution": -0.0006,
+        "direction": "NEGATIVE",
+        "rank": 6
+      },
+      {
+        "event_index": 3,
+        "relative_time_ms": 1,
+        "event_type": "FILESYSTEM_WRITE",
+        "event_category": "filesystem",
+        "contribution": 0.0025,
+        "direction": "POSITIVE",
+        "rank": 3
+      },
+      {
+        "event_index": 4,
+        "relative_time_ms": 1,
+        "event_type": "REGISTRY_SET_VALUE",
+        "event_category": "registry",
+        "contribution": -0.0046,
+        "direction": "NEGATIVE",
+        "rank": 2
+      },
+      {
+        "event_index": 5,
+        "relative_time_ms": 1,
+        "event_type": "API_PROCESS",
+        "event_category": "api",
+        "contribution": -0.0054,
+        "direction": "NEGATIVE",
+        "rank": 1
+      }
+    ]
+  },
+  "ensemble_decomposition": {
+    "ensemble_mode": "BOTH_MODALITIES",
+    "static_weight": 0.5,
+    "static_probability": 0.4867,
+    "static_component_contribution": 0.2434,
+    "dynamic_weight": 0.5,
+    "dynamic_probability": 0.4921,
+    "dynamic_component_contribution": 0.246,
+    "ensemble_probability": 0.4894,
+    "explanation_summary": "Multimodal Ensemble decision (P=0.4894): Static PE model contributed 0.2434 (weight=0.50, P=0.4867) and Dynamic Sandbox LSTM model contributed 0.2460 (weight=0.50, P=0.4921)."
+  },
+  "observed_evidence": [
+    {
+      "metric_name": "max_section_entropy",
+      "metric_value": 0.0,
+      "category": "static_structural",
+      "description": "Maximum Shannon entropy observed across PE sections (0.0 - 8.0)"
+    },
+    {
+      "metric_name": "rwx_section_count",
+      "metric_value": 0.0,
+      "category": "static_structural",
+      "description": "Count of PE sections configured as simultaneously readable, writable, and executable"
+    },
+    {
+      "metric_name": "suspicious_api_count",
+      "metric_value": 0.0,
+      "category": "static_structural",
+      "description": "Count of security-sensitive Win32 APIs imported"
+    },
+    {
+      "metric_name": "file_size",
+      "metric_value": 2048.0,
+      "category": "static_structural",
+      "description": "PE binary file size in bytes"
+    },
+    {
+      "metric_name": "process_count",
+      "metric_value": 2.0,
+      "category": "dynamic_telemetry",
+      "description": "Count of processes created during sandbox execution trace"
+    },
+    {
+      "metric_name": "registry_write_count",
+      "metric_value": 1.0,
+      "category": "dynamic_telemetry",
+      "description": "Count of registry key write/delete operations observed"
+    },
+    {
+      "metric_name": "blocked_network_attempt_count",
+      "metric_value": 1.0,
+      "category": "dynamic_telemetry",
+      "description": "Count of outbound network connection attempts blocked by isolation policy"
+    }
+  ],
+  "risk_level": "MEDIUM",
+  "decision_threshold": 0.5,
+  "decision_summary": "Prediction classification 'benign' with P=0.4894 assigned risk level 'MEDIUM'. Multimodal Ensemble decision (P=0.4894): Static PE model contributed 0.2434 (weight=0.50, P=0.4867) and Dynamic Sandbox LSTM model contributed 0.2460 (weight=0.50, P=0.4921).",
+  "limitations": {
+    "causal_claim_policy": "Model attributions quantify marginal impact on model outputs and do NOT constitute causal proof of malware intent.",
+    "observed_vs_attribution_distinction": "Observed evidence represents measured PE features/telemetry. Attributions quantify model weights, not raw facts.",
+    "synthetic_dataset_disclosure": "Attributions are computed from baseline models trained on synthetic engineering fixtures and reflect software validation only."
+  },
+  "created_at": "2026-12-09T06:12:10.259141Z"
+}
