@@ -10,7 +10,7 @@ This document records the pre-implementation deployment baseline audit for **Pol
 
 - **Docker Runtime Availability**: `TOOL_UNAVAILABLE` (`docker` executable is not installed or available on the host system PATH). Runtime container startup verification status will be recorded as `RUNTIME_VERIFICATION_NOT_PERFORMED`.
 - **Existing Docker Configuration**:
-  - [`docker-compose.yml`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docker-compose.yml) exists with development service declarations.
+  - [`docker-compose.yml`](../docker-compose.yml) exists with development service declarations.
   - Development services defined: `backend`, `celery_worker`, `mongodb`, `redis`, `frontend`.
 - **Current Published Ports (Development Profile)**:
   - Backend API: `8000:8000`
@@ -48,9 +48,9 @@ This document records the pre-implementation deployment baseline audit for **Pol
    - Readiness/liveness probe endpoints (`/api/v1/health/readiness`, `/api/v1/health/liveness`).
    - Database index auto-initialization on startup (`scan_id`, `owner_id`, `created_at`, `status`).
 4. **Documentation**:
-   - [`docs/production_deployment.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/production_deployment.md)
-   - [`docs/production_tls.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/production_tls.md)
-   - [`docs/backup_restore.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/backup_restore.md)
-   - [`docs/container_security_report.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/container_security_report.md)
-   - [`docs/phase15_verification_matrix.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/phase15_verification_matrix.md)
-   - [`docs/phase15_completion_report.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/phase15_completion_report.md)
+   - [`docs/production_deployment.md`](production_deployment.md)
+   - [`docs/production_tls.md`](production_tls.md)
+   - [`docs/backup_restore.md`](backup_restore.md)
+   - [`docs/container_security_report.md`](container_security_report.md)
+   - [`docs/phase15_verification_matrix.md`](phase15_verification_matrix.md)
+   - [`docs/phase15_completion_report.md`](phase15_completion_report.md)

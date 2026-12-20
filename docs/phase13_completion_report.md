@@ -16,12 +16,12 @@ Zero malware-detection functionality, new classifiers, or offensive security too
 ---
 
 ## 1. Security Baseline
-Prior to Phase 13, security controls were documented in [`docs/phase13_security_baseline.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/phase13_security_baseline.md), classifying 29 security controls across `MISSING`, `DESIGNED`, `CONFIGURED`, `ENFORCED`, and `TESTED`. Phase 13 transitions all applicable controls to `ENFORCED` and `VERIFIED`.
+Prior to Phase 13, security controls were documented in [`docs/phase13_security_baseline.md`](phase13_security_baseline.md), classifying 29 security controls across `MISSING`, `DESIGNED`, `CONFIGURED`, `ENFORCED`, and `TESTED`. Phase 13 transitions all applicable controls to `ENFORCED` and `VERIFIED`.
 
 ---
 
 ## 2. Threat Model
-Updated threat categories (A through V) in [`docs/security.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/security.md) and [`docs/architecture.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/architecture.md) covering upload attacks, path traversal, request abuse, auth bypass, SSRF, resource exhaustion, model-input poisoning, and secret exposure.
+Updated threat categories (A through V) in [`docs/security.md`](security.md) and [`docs/architecture.md`](architecture.md) covering upload attacks, path traversal, request abuse, auth bypass, SSRF, resource exhaustion, model-input poisoning, and secret exposure.
 
 ---
 
@@ -181,12 +181,12 @@ Updated threat categories (A through V) in [`docs/security.md`](file:///c:/Users
 ---
 
 ## 33. Security Controls Matrix
-Recorded in [`docs/security_controls_matrix.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/security_controls_matrix.md).
+Recorded in [`docs/security_controls_matrix.md`](security_controls_matrix.md).
 
 ---
 
 ## 34. Residual Risk Register
-Recorded in [`docs/security_risk_register.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/security_risk_register.md).
+Recorded in [`docs/security_risk_register.md`](security_risk_register.md).
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-This report presents the container security audit, privilege boundary evaluation, and operational isolation assessment for **PolyShield AI** container definitions ([`docker-compose.prod.yml`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docker-compose.prod.yml), [`docker/backend.Dockerfile`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docker/backend.Dockerfile), [`docker/worker.Dockerfile`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docker/worker.Dockerfile), [`docker/frontend.Dockerfile`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docker/frontend.Dockerfile)).
+This report presents the container security audit, privilege boundary evaluation, and operational isolation assessment for **PolyShield AI** container definitions ([`docker-compose.prod.yml`](../docker-compose.prod.yml), [`docker/backend.Dockerfile`](../docker/backend.Dockerfile), [`docker/worker.Dockerfile`](../docker/worker.Dockerfile), [`docker/frontend.Dockerfile`](../docker/frontend.Dockerfile)).
 
 ---
 

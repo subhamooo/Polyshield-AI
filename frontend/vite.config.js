@@ -5,12 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    host: true,
+    host: "127.0.0.1",
     proxy: {
-      '/api': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
-      },
+      '/api/mern': { target: 'http://127.0.0.1:5000', changeOrigin: true },
+      ...(process.env.ENABLE_LEGACY_AI === 'true' ? { '/api/v1': {target:'http://127.0.0.1:8000', changeOrigin:true} } : {}),
     },
   },
   test: {

@@ -13,11 +13,11 @@ This document presents the complete verification matrix for Phase 15 deployment 
 | **Configuration** | Environment separation (`development`/`production`) | **CONFIGURED / TESTED** | `backend/app/core/config.py` |
 | **Configuration** | Production secret guard (reject default keys) | **VERIFIED** | `tests/security/test_production_config.py` |
 | **Configuration** | CORS wildcard rejection in production | **VERIFIED** | `tests/security/test_production_config.py` |
-| **Configuration** | Environment template ([`.env.example`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/.env.example)) | **CONFIGURED** | `.env.example` created |
+| **Configuration** | Environment template ([`.env.example`](../.env.example)) | **CONFIGURED** | `.env.example` created |
 | **Container** | Backend production Dockerfile | **CONFIGURED** | `docker/backend.Dockerfile` |
 | **Container** | Celery worker Dockerfile | **CONFIGURED** | `docker/worker.Dockerfile` |
 | **Container** | Multi-stage Frontend Dockerfile + Nginx | **CONFIGURED** | `docker/frontend.Dockerfile`, `nginx.conf` |
-| **Container** | Production Compose profile ([`docker-compose.prod.yml`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docker-compose.prod.yml)) | **CONFIGURED** | `docker-compose.prod.yml` |
+| **Container** | Production Compose profile ([`docker-compose.prod.yml`](../docker-compose.prod.yml)) | **CONFIGURED** | `docker-compose.prod.yml` |
 | **Container** | Docker daemon container startup verification | **RUNTIME_VERIFICATION_NOT_PERFORMED** | Host Docker CLI unavailable (`TOOL_UNAVAILABLE`) |
 | **Database** | MongoDB index auto-initialization | **VERIFIED** | `backend/app/db/mongodb.py` (`init_db_indexes`) |
 | **Database** | Private network exposure (unexposed DB ports) | **CONFIGURED** | `docker-compose.prod.yml` |

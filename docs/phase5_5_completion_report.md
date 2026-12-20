@@ -22,7 +22,7 @@
 
 ## 2. Dataset Sources & Availability
 
-- **Documented Source Specification**: [`docs/dataset_sources.md`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/dataset_sources.md)
+- **Documented Source Specification**: [`docs/dataset_sources.md`](dataset_sources.md)
 - **Primary Research Repositories Analyzed**:
   - **EMBER**: Feature-only dataset (vector features extracted from PEs), no raw binaries provided.
   - **SOREL-20M**: Feature records & optional raw PEs downloadable via AWS S3 bucket.
@@ -53,7 +53,7 @@
 
 ## 5. Acquisition & Ingestion Pipeline
 
-1. **Manifest Location**: [`data/metadata/source_manifest.csv`](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/data/metadata/source_manifest.csv)
+1. **Manifest Location**: [`data/metadata/source_manifest.csv`](../data/metadata/source_manifest.csv)
 2. **Safe In-Memory Ingestion**: Raw PE bytes read directly from file streams without file execution, double-clicking, or subprocess invocation.
 3. **SHA-256 Checksumming**: `SHA256(raw_bytes)` computed directly from file byte contents. Filenames are ignored for identity verification.
 

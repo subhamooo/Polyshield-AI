@@ -1,12 +1,14 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 import App from './App';
+vi.mock('./services/investigations',()=>({request:vi.fn(async()=>({status:'ok'}))}));
 
 describe('App Component — Frontend Integration & UI State Tests', () => {
-  it('renders PolyShield brand header and navigation items', () => {
+  it('renders PolyShield brand header and navigation items', async () => {
     render(<App />);
+    await screen.findByText(/MongoDB: Connected/);
 
     expect(screen.getByText('PolyShield')).toBeInTheDocument();
     expect(screen.getByText('AI')).toBeInTheDocument();

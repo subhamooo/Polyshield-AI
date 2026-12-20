@@ -108,7 +108,7 @@ Phase 6 introduces a dedicated model loading abstraction (`backend/app/services/
 
 ## 9. Multimodal Static + Dynamic Ensemble Model (`ensemble_v1.0`)
 
-For complete details on the Phase 11 multimodal static structural + dynamic sequence probability fusion model, missing modality handling, quality gating, and comparative ablation metrics, see [docs/ensemble_model.md](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/ensemble_model.md).
+For complete details on the Phase 11 multimodal static structural + dynamic sequence probability fusion model, missing modality handling, quality gating, and comparative ablation metrics, see [docs/ensemble_model.md](ensemble_model.md).
 
 ---
 
@@ -129,4 +129,4 @@ Phase 12 integrates local attribution explainers for static, dynamic, and ensemb
 3. **Ensemble Component Explainer (`EnsembleExplainer`)**:
    - Decomposes equal-weight fusion ($0.5 \times P_{\text{static}} + 0.5 \times P_{\text{dynamic}}$) into component contributions.
 
-For detailed architecture, non-causal policies, and API specifications, see [docs/explainability.md](file:///c:/Users/upshu/OneDrive/Desktop/Poly_sheild_ai/docs/explainability.md).
+For detailed architecture, non-causal policies, and API specifications, see [docs/explainability.md](explainability.md).

@@ -1,14 +1,18 @@
-import React, { useState } from 'react';
-import { Shield, LayoutDashboard, UploadCloud, History, FileText, Settings, Menu, X, Bell } from 'lucide-react';
+import React, { useState, useCallback } from 'react';
+import { Shield, LayoutDashboard, UploadCloud, History, FileText, Settings, Menu, X, ClipboardList } from 'lucide-react';
 import DashboardOverview from './components/dashboard/DashboardOverview';
 import HealthStatusBadge from './components/ui/HealthStatusBadge';
 import SecurityStatusCard from './components/SecurityStatusCard';
+import InvestigationWorkspace from './components/investigations/InvestigationWorkspace';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState('investigations');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [session,setSession] = useState(null);
+  const logout = useCallback(()=>setSession(null),[]);
 
   const navItems = [
+    { id: 'investigations', label: 'Investigations', icon: ClipboardList },
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'upload', label: 'Upload Sample', icon: UploadCloud },
     { id: 'history', label: 'Scan History', icon: History },
@@ -32,17 +36,19 @@ export default function App() {
                 <span className="text-cyan-400 text-xs font-mono font-semibold ml-1">AI</span>
               </div>
             </div>
-            <button className="md:hidden text-slate-400 hover:text-white" onClick={() => setSidebarOpen(false)}>
+            <button aria-label="Close navigation" className="md:hidden text-slate-400 hover:text-white" onClick={() => setSidebarOpen(false)}>
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Navigation Items */}
           <nav className="p-4 space-y-1">
-            {navItems.map((item) => {
+            {navItems.map((item, index) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
+                <React.Fragment key={item.id}>
+                {index === 1 && <p className="text-[11px] uppercase tracking-wider text-slate-500 pt-5 pb-1 px-4">Legacy AI views</p>}
                 <button
                   key={item.id}
                   onClick={() => {
@@ -58,6 +64,7 @@ export default function App() {
                   <Icon className={`w-4 h-4 ${isActive ? 'text-cyan-400' : 'text-slate-400'}`} />
                   {item.label}
                 </button>
+                </React.Fragment>
               );
             })}
           </nav>
@@ -67,18 +74,18 @@ export default function App() {
         <div className="p-4 border-t border-slate-800">
           <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-400 font-mono space-y-1">
             <div className="text-slate-300 font-semibold">PolyShield Platform</div>
-            <div>Phase 13 Security</div>
-            <div className="text-cyan-400">v1.0.0 Hardened</div>
+            <div>MERN workspace + legacy AI</div>
+            <div className="text-cyan-400">v1.1.0</div>
           </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 md:pl-64 flex flex-col min-h-screen">
+      <div className="flex-1 min-w-0 md:pl-64 flex flex-col min-h-screen">
         {/* Top Header */}
         <header className="h-16 border-b border-slate-800 bg-[#090d16]/80 backdrop-blur-md sticky top-0 z-40 px-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button className="md:hidden text-slate-400 hover:text-white" onClick={() => setSidebarOpen(true)}>
+            <button aria-label="Open navigation" className="md:hidden text-slate-400 hover:text-white" onClick={() => setSidebarOpen(true)}>
               <Menu className="w-6 h-6" />
             </button>
             <div className="text-sm font-medium text-slate-300 hidden sm:block">
@@ -87,10 +94,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-4">
-            <HealthStatusBadge />
-            <button className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent hover:border-slate-700 transition-all cursor-pointer">
-              <Bell className="w-4 h-4" />
-            </button>
+            {activeTab !== "investigations" && <HealthStatusBadge />}
             <div className="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 flex items-center justify-center font-bold text-xs font-mono">
               SEC
             </div>
@@ -98,7 +102,8 @@ export default function App() {
         </header>
 
         {/* View Routing Body */}
-        <main className="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+          {activeTab === 'investigations' && <InvestigationWorkspace session={session} onSession={setSession} onLogout={logout} />}
           {activeTab === 'dashboard' && (
             <>
               <DashboardOverview />
@@ -134,11 +139,13 @@ export default function App() {
           )}
           {activeTab === 'settings' && (
             <div className="space-y-6">
+              <p className="text-sm text-slate-400">Legacy AI configuration (not verified in the MERN assessment run).</p>
               <SecurityStatusCard />
               <div className="glass-panel p-8 rounded-2xl space-y-4">
                 <h2 className="text-xl font-bold text-white">Platform Settings & Security Policies</h2>
                 <div className="space-y-2 text-sm text-slate-300 font-mono">
-                  <div>FastAPI Backend Port: 8000</div>
+                  <div>Express MERN API: 5000</div>
+                  <div>Optional legacy FastAPI: 8000</div>
                   <div>Authentication: Bearer JWT (HS256)</div>
                   <div>Authorization: RBAC (ANALYST / ADMIN)</div>
                   <div>Path Traversal Shield: Active (Safe-root relative_to)</div>
